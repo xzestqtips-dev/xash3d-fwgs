@@ -45,6 +45,7 @@ jobs:
           D="$GITHUB_WORKSPACE/android/app/src/main/jniLibs/arm64-v8a"
           mkdir -p "$D"
           cp lib/arm64-v8a/libclient_android_arm64.so lib/arm64-v8a/libcs_android_arm64.so lib/arm64-v8a/libmenu_android_arm64.so "$D"/
+          mkdir -p "$GITHUB_WORKSPACE/android/app/src/main/assets/cstrike"; cp -r assets/touch* "$GITHUB_WORKSPACE/android/app/src/main/assets/cstrike/"; find assets | head -40
           ls -l "$D"
         env:
           GH_TOKEN: ${{ github.token }}
