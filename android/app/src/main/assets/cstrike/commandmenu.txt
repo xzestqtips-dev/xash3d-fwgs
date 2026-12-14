@@ -1,0 +1,104 @@
+"1" "#CommandMenu_Bots"
+{
+	"1" "#CommandMenu_KillAll" "bot_kill"
+	"2" "#CommandMenu_AddBots"
+	{
+		"1" "#CommandMenu_Balance"
+		{
+			"1" "#CommandMenu_1x1"		"mp_autoteambalance 1; mp_limitteams 1; bot_kick; bot_join_team any; bot_quota 1"
+			"2" "#CommandMenu_2x2"		"mp_autoteambalance 1; mp_limitteams 1; bot_kick; bot_join_team any; bot_quota 3"
+			"3" "#CommandMenu_5x5"		"mp_autoteambalance 1; mp_limitteams 1; bot_kick; bot_join_team any; bot_quota 9"
+			"5" "#CommandMenu_8x8"		"mp_autoteambalance 1; mp_limitteams 1; bot_kick; bot_join_team any; bot_quota 15"
+			"6" "#CommandMenu_12x12"	"mp_autoteambalance 1; mp_limitteams 1; bot_kick; bot_join_team any; bot_quota 23"
+			"7" "#CommandMenu_16x16"	"mp_autoteambalance 1; mp_limitteams 1; bot_kick; bot_join_team any; bot_quota 31"
+		}
+		"2" "#CommandMenu_AllForT"
+		{
+			"1" "#CommandMenu_1x2_T"	"mp_autoteambalance 0; mp_limitteams 0; bot_kick; bot_join_team t; bot_quota 2"
+			"2" "#CommandMenu_1x3_T"	"mp_autoteambalance 0; mp_limitteams 0; bot_kick; bot_join_team t; bot_quota 3"
+			"3" "#CommandMenu_1x4_T"	"mp_autoteambalance 0; mp_limitteams 0; bot_kick; bot_join_team t; bot_quota 4"
+			"5" "#CommandMenu_1x5_T"	"mp_autoteambalance 0; mp_limitteams 0; bot_kick; bot_join_team t; bot_quota 5"
+			"6" "#CommandMenu_1x8_T"	"mp_autoteambalance 0; mp_limitteams 0; bot_kick; bot_join_team t; bot_quota 8"
+			"7" "#CommandMenu_1x12_T"	"mp_autoteambalance 0; mp_limitteams 0; bot_kick; bot_join_team t; bot_quota 12"
+		}
+		"3" "#CommandMenu_AllForCT"
+		{
+			"1" "#CommandMenu_1x2_CT"	"mp_autoteambalance 0; mp_limitteams 0; bot_kick; bot_join_team ct; bot_quota 2"
+			"2" "#CommandMenu_1x3_CT"	"mp_autoteambalance 0; mp_limitteams 0; bot_kick; bot_join_team ct; bot_quota 3"
+			"3" "#CommandMenu_1x4_CT"	"mp_autoteambalance 0; mp_limitteams 0; bot_kick; bot_join_team ct; bot_quota 4"
+			"5" "#CommandMenu_1x5_CT"	"mp_autoteambalance 0; mp_limitteams 0; bot_kick; bot_join_team ct; bot_quota 5"
+			"6" "#CommandMenu_1x8_CT"	"mp_autoteambalance 0; mp_limitteams 0; bot_kick; bot_join_team ct; bot_quota 8"
+			"7" "#CommandMenu_1x12_CT"	"mp_autoteambalance 0; mp_limitteams 0; bot_kick; bot_join_team ct; bot_quota 12"
+		}
+		"4" "#CommandMenu_AddOne" "bot_add"
+		"5" "#CommandMenu_AddOneCT" "bot_add_ct"
+		"6" "#CommandMenu_AddOneT" "bot_add_t"
+	}
+	"3" "#CommandMenu_Difficulty"
+	{
+		"1" "#CommandMenu_Difficulty_Low" "bot_difficulty 0; bot_kick; bot_add"
+		"2" "#CommandMenu_Difficulty_Medium" "bot_difficulty 1; bot_kick; bot_add"
+		"3" "#CommandMenu_Difficulty_Hard" "bot_difficulty 2; bot_kick; bot_add"
+		"4" "#CommandMenu_Difficulty_Pro" "bot_difficulty 3; bot_kick; bot_add"
+	}
+	"4" "#CommandMenu_WeaponMode"
+	{
+		"1" "#CommandMenu_Weapon_All" "bot_all_weapons; bot_kill"
+		"2" "#CommandMenu_Weapon_Knives" "bot_knives_only; bot_kill"
+		"3" "#CommandMenu_Weapon_Pistols" "bot_pistols_only; bot_kill"
+		"4" "#CommandMenu_Weapon_Snipers" "bot_snipers_only; bot_kill"
+		"5" "#CommandMenu_Weapon_Shield"
+		{
+		  "1" "#CommandMenu_Shield_Disallow" "bot_allow_shield 0; bot_kill"
+		  "2" "#CommandMenu_Shield_Allow" "bot_allow_shield 1; bot_kill"
+		}
+		"6" "#CommandMenu_Weapon_Grenades"
+		{
+			"1" "#CommandMenu_Grenades_Disallow"	"bot_allow_grenades 0; bot_kill"
+			"2" "#CommandMenu_Grenades_Allow"	"bot_allow_grenades 1; bot_kill"
+		}
+	}
+	"5" "#CommandMenu_Movement"
+	{
+		"1" "#CommandMenu_Movement_Run" "bot_walk 0; bot_stop 0"
+		"2" "#CommandMenu_Movement_Walk" "bot_walk 1; bot_stop 0"
+		"3" "#CommandMenu_Movement_Stop" "bot_stop 1"
+	}
+	"6" "#CommandMenu_VoiceChat"
+	{
+		"1" "#CommandMenu_Voice_Off"		"bot_chatter off"
+		"2" "#CommandMenu_Voice_Radio"	"bot_chatter radio"
+		"3" "#CommandMenu_Voice_Info"		"bot_chatter minimal"
+		"4" "#CommandMenu_Voice_Chitchat"	"bot_chatter normal"
+	}
+	"7" "#CommandMenu_KickAll" "bot_kick"
+}
+"2" "#CommandMenu_ChatColor"
+{
+	"1" "#CommandMenu_Chat_White" "exec commandmenu_cfg/chat/white.cfg"
+	"2" "#CommandMenu_Chat_Gray" "exec commandmenu_cfg/chat/gray.cfg"
+	"3" "#CommandMenu_Chat_Green" "exec commandmenu_cfg/chat/green.cfg"
+	"4" "#CommandMenu_Chat_Lightblue" "exec commandmenu_cfg/chat/lightblue.cfg"
+	"5" "#CommandMenu_Chat_Yellow" "exec commandmenu_cfg/chat/yellow.cfg"
+	"6" "#CommandMenu_Chat_Red" "exec commandmenu_cfg/chat/red.cfg"
+	"7" "#CommandMenu_Chat_Blue" "exec commandmenu_cfg/chat/blue.cfg"
+	"8" "#CommandMenu_Chat_Purple" "exec commandmenu_cfg/chat/purple.cfg"
+	"9" "#CommandMenu_Chat_Default" "exec commandmenu_cfg/chat/default.cfg"
+}
+"3" "#CommandMenu_CrosshairColor"
+{
+	"1" "#CommandMenu_Crosshair_White" "exec commandmenu_cfg/crosshair/white.cfg"
+	"2" "#CommandMenu_Crosshair_Black" "exec commandmenu_cfg/crosshair/black.cfg"
+	"3" "#CommandMenu_Crosshair_Green" "exec commandmenu_cfg/crosshair/green.cfg"
+	"4" "#CommandMenu_Crosshair_LB" "exec commandmenu_cfg/crosshair/lightblue.cfg"
+	"5" "#CommandMenu_Crosshair_Yellow" "exec commandmenu_cfg/crosshair/yellow.cfg"
+	"6" "#CommandMenu_Crosshair_Red" "exec commandmenu_cfg/crosshair/red.cfg"
+	"7" "#CommandMenu_Crosshair_Blue" "exec commandmenu_cfg/crosshair/blue.cfg"
+	"8" "#CommandMenu_Crosshair_Purple" "exec commandmenu_cfg/crosshair/purple.cfg"
+}
+"4" "#CommandMenu_Hand"
+{
+	"1" "#CommandMenu_Hand_Right" "cl_righthand 1"
+	"2" "#CommandMenu_Hand_Left" "cl_righthand 0"
+}
+"20" "#CommandMenu_Close" "-commandmenu"
