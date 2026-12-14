@@ -14,7 +14,7 @@ extensions.configure<ApplicationExtension> {
 	compileSdk = 35
 
 	defaultConfig {
-		applicationId = "su.xash.engine"
+		applicationId = "com.csdroid.app"
 		versionName = "0.21-" + getGitHash()
 		versionCode = getBuildNum()
 		minSdk = 21
@@ -25,7 +25,7 @@ extensions.configure<ApplicationExtension> {
 		externalNativeBuild {
 			val engineRoot = projectDir.parentFile.parent
 
-			experimentalProperties["ninja.abiFilters"] = setOf("armeabi-v7a", "arm64-v8a", "x86")
+			experimentalProperties["ninja.abiFilters"] = setOf("arm64-v8a")
 			experimentalProperties["ninja.path"] = File(engineRoot, "wscript").path
 			experimentalProperties["ninja.configure"] = "run-python"
 			experimentalProperties["ninja.arguments"] = setOf(
@@ -98,7 +98,6 @@ extensions.configure<ApplicationExtension> {
 			isMinifyEnabled = false
 			isShrinkResources = false
 			isDebuggable = true
-			applicationIdSuffix = ".test"
 			proguardFiles(
 				getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
 			)
@@ -120,7 +119,6 @@ extensions.configure<ApplicationExtension> {
 
 		register("continuous") {
 			initWith(getByName("release"))
-			applicationIdSuffix = ".test"
 			buildConfigField("boolean", "ENABLE_AUTO_UPDATE", "true")
 			signingConfig = signingConfigs.getByName("androidDebugKey")
 		}
