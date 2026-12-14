@@ -50,7 +50,7 @@ jobs:
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/FWGS/cs16-client /tmp/cs16src
           git -C /tmp/cs16src sparse-checkout set 3rdparty/cs16client-extras
           cp -rn /tmp/cs16src/3rdparty/cs16client-extras/. "$A"/ || true
-          sed -i '/^touch_addbutton "\(cmd\)"/d' "$A/touch.cfg"
+          sed -i '/^touch_addbutton "cmd"/s#exec touch/cmd/cmd#toggleconsole#' "$A/touch.cfg"
           ls "$A"; grep -c touch_addbutton "$A/touch.cfg"
           ls -l "$D"
         env:
