@@ -41,11 +41,17 @@ jobs:
         run: |
           mkdir -p /tmp/cs16 && cd /tmp/cs16
           gh release download continuous -R FWGS/cs16-client -p CS16Client-Android.apk
-          unzip -q CS16Client-Android.apk 'lib/arm64-v8a/*' 'assets/touch*'
+          unzip -q CS16Client-Android.apk 'lib/arm64-v8a/*'
           D="$GITHUB_WORKSPACE/android/app/src/main/jniLibs/arm64-v8a"
           mkdir -p "$D"
           cp lib/arm64-v8a/libclient_android_arm64.so lib/arm64-v8a/libcs_android_arm64.so lib/arm64-v8a/libmenu_android_arm64.so "$D"/
-          mkdir -p "$GITHUB_WORKSPACE/android/app/src/main/assets/cstrike"; cp -r assets/touch* "$GITHUB_WORKSPACE/android/app/src/main/assets/cstrike/"; find assets | head -40
+          A="$GITHUB_WORKSPACE/android/app/src/main/assets/cstrike"
+          mkdir -p "$A"
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/FWGS/cs16-client /tmp/cs16src
+          git -C /tmp/cs16src sparse-checkout set 3rdparty/cs16client-extras
+          cp -rn /tmp/cs16src/3rdparty/cs16client-extras/. "$A"/ || true
+          sed -i '/^touch_addbutton "\(cmd\)"/d' "$A/touch.cfg"
+          ls "$A"; grep -c touch_addbutton "$A/touch.cfg"
           ls -l "$D"
         env:
           GH_TOKEN: ${{ github.token }}

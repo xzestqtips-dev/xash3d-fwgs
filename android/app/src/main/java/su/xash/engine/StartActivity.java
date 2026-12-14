@@ -21,7 +21,7 @@ public class StartActivity extends Activity {
       } catch (IOException e) { throw new RuntimeException(e); }
       runOnUiThread(() -> {
         Intent i = new Intent(this, XashActivity.class);
-        i.putExtra("argv", "-game cstrike +sv_lan 1 +maxplayers 8 +map de_dust2");
+        i.putExtra("argv", "-game cstrike +sv_lan 1 +maxplayers 8");
         i.putExtra("gamedir", "cstrike");
         i.putExtra("basedir", getExternalFilesDir(null).getAbsolutePath());
         i.putExtra("usevolume", true);
