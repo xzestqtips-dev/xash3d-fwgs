@@ -16,6 +16,12 @@ jobs:
           "$SDKM" "ndk;29.0.14206865" "platforms;android-35"
       - name: Fetch SDL (same tag the build script uses)
         run: git clone --depth 1 --branch release-2.32.8 https://github.com/libsdl-org/SDL 3rdparty/SDL
+      - name: Debug configure script
+        continue-on-error: true
+        run: |
+          python3 scripts/configure-ninja.py . --variant=debug --abi=arm64-v8a \
+            --configuration-dir=/tmp/cfg --ndk-version=29.0.14206865 \
+            --min-sdk-version=21 --ndk-root=$ANDROID_HOME/ndk/29.0.14206865 2>&1 | tail -60
       - name: Build
         working-directory: android
         run: ./gradlew assembleDebug
