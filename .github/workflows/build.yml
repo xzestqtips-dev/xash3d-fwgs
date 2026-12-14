@@ -14,6 +14,14 @@ jobs:
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKM" --licenses > /dev/null || true
           "$SDKM" "ndk;29.0.14206865" "platforms;android-35"
+      - name: Fetch submodules marked update=none
+        run: |
+          for p in $(git config -f .gitmodules --get-regexp '\.path$' | awk '{print $2}'); do
+            n=$(git config -f .gitmodules --get-regexp "submodule\..*\.path" | grep " $p$" | sed 's/submodule\.\(.*\)\.path.*/\1/')
+            if [ "$(git config -f .gitmodules --get "submodule.$n.update")" = "none" ]; then
+              git -c protocol.file.allow=always submodule update --init --checkout --depth 1 "$p" || true
+            fi
+          done
       - name: Fetch SDL (same tag the build script uses)
         run: git clone --depth 1 --branch release-2.32.8 https://github.com/libsdl-org/SDL 3rdparty/SDL
       - name: Debug configure script
