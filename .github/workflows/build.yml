@@ -9,8 +9,11 @@ jobs:
           submodules: recursive
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "ndk;29.0.14206865" "platforms;android-35"
+      - name: Install NDK and platform
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "ndk;29.0.14206865" "platforms;android-35"
       - name: Build
         working-directory: android
         run: ./gradlew assembleDebug
