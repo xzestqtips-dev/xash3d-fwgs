@@ -1,6 +1,4 @@
 de_airstrip
-cs_havana
-de_chateau
 de_aztec
 as_oilrig
 cs_siege
