@@ -14,6 +14,8 @@ jobs:
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKM" --licenses > /dev/null || true
           "$SDKM" "ndk;29.0.14206865" "platforms;android-35"
+      - name: Fetch SDL (same tag the build script uses)
+        run: git clone --depth 1 --branch release-2.32.8 https://github.com/libsdl-org/SDL 3rdparty/SDL
       - name: Build
         working-directory: android
         run: ./gradlew assembleDebug
