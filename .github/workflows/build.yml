@@ -30,6 +30,13 @@ jobs:
           python3 scripts/configure-ninja.py . --variant=debug --abi=arm64-v8a \
             --configuration-dir=/tmp/cfg --ndk-version=29.0.14206865 \
             --min-sdk-version=21 --ndk-root=$ANDROID_HOME/ndk/29.0.14206865 2>&1 | tail -60
+      - name: Reassemble split asset files
+        run: |
+          find android/app/src/main/assets -name '*.part000' | while read -r f; do
+            b="${f%.part000}"
+            cat "$b".part* > "$b"
+            rm "$b".part*
+          done
       - name: Build
         working-directory: android
         run: ./gradlew assembleDebug
