@@ -1,0 +1,25 @@
+resolution   1280   1024
+
+resource/background/bg_new-0.tga      scaled      0   0
+resource/background/bg_new-1.tga      scaled      256   0
+resource/background/bg_new-2.tga      scaled      512   0
+resource/background/bg_new-3.tga      scaled      768   0
+resource/background/bg_new-4.tga      scaled      1024   0
+
+resource/background/bg_new-5.tga      scaled      0   256
+resource/background/bg_new-6.tga      scaled      256   256
+resource/background/bg_new-7.tga      scaled      512   256
+resource/background/bg_new-8.tga      scaled      768   256
+resource/background/bg_new-9.tga      scaled      1024   256
+
+resource/background/bg_new-10.tga      scaled      0   512
+resource/background/bg_new-11.tga      scaled      256   512
+resource/background/bg_new-12.tga      scaled      512   512
+resource/background/bg_new-13.tga      scaled      768   512
+resource/background/bg_new-14.tga      scaled      1024   512
+
+resource/background/bg_new-15.tga      scaled      0   768
+resource/background/bg_new-16.tga      scaled      256   768
+resource/background/bg_new-17.tga      scaled      512   768
+resource/background/bg_new-18.tga      scaled      768   768
+resource/background/bg_new-19.tga      scaled      1024   768
