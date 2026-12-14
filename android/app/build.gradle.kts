@@ -119,7 +119,7 @@ extensions.configure<ApplicationExtension> {
 
 		register("continuous") {
 			initWith(getByName("release"))
-			buildConfigField("boolean", "ENABLE_AUTO_UPDATE", "true")
+			buildConfigField("boolean", "ENABLE_AUTO_UPDATE", "false")
 			signingConfig = signingConfigs.getByName("androidDebugKey")
 		}
 	}
