@@ -37,6 +37,15 @@ jobs:
             cat "$b".part* > "$b"
             rm "$b".part*
           done
+      - name: Inspect CS16Client APK
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/cs16 && cd /tmp/cs16
+          gh release download continuous -R FWGS/cs16-client -p CS16Client-Android.apk
+          unzip -q CS16Client-Android.apk -d x
+          find x -name '*.so' | sort
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Build
         working-directory: android
         run: ./gradlew assembleDebug
