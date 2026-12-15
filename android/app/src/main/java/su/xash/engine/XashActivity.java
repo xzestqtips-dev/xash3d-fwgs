@@ -33,6 +33,7 @@ public class XashActivity extends SDLActivity {
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
+		if (mSurface != null && mLayout != null) ResolutionHelper.setup(this, mSurface, mLayout);
 
 		setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -249,5 +250,20 @@ public class XashActivity extends SDLActivity {
 		if (argv == null) argv = "-console -log";
 
 		return argv.split(" ");
+	}
+
+	private long resLastShow = 0;
+
+	@Override
+	public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+		if (e.getActionMasked() == android.view.MotionEvent.ACTION_POINTER_DOWN && e.getPointerCount() >= 4) {
+			long now = android.os.SystemClock.uptimeMillis();
+			if (now - resLastShow > 1500 && mSurface != null) {
+				resLastShow = now;
+				ResolutionHelper.showDialog(this, mSurface);
+			}
+			return true;
+		}
+		return super.dispatchTouchEvent(e);
 	}
 }
