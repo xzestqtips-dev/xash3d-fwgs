@@ -81,7 +81,6 @@ extensions.configure<ApplicationExtension> {
 
 	packaging {
 		jniLibs {
-			keepDebugSymbols.add("**/*.so")
 			useLegacyPackaging = true
 		}
 	}
