@@ -61,6 +61,7 @@ class AppSettingsPreferenceFragment() : PreferenceFragmentCompat() {
 		}
 		updateGamePathPreference()
 
+            findPreference<Preference>("res_dialog")?.setOnPreferenceClickListener { su.xash.engine.ResolutionHelper.showDialog(requireActivity(), null); true }
 		findPreference<Preference>("crash_logs")?.setOnPreferenceClickListener {
 			findNavController().navigate(R.id.action_appSettingsFragment_to_crashLogsFragment)
 			true

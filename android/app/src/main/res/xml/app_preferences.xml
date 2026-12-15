@@ -20,4 +20,5 @@
 	<Preference
 		app:key="check_updates"
 		app:title="@string/check_updates" />
+<Preference app:key="res_dialog" app:title="Resolution" app:summary="Custom Width x Height" />
 </PreferenceScreen>

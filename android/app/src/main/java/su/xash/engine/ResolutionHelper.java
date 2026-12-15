@@ -12,7 +12,7 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 
-class ResolutionHelper {
+public class ResolutionHelper {
     private static final int MIN = 160, MAX = 4096;
 
     static void setup(final Activity a, final SurfaceView s, ViewGroup layout) {
@@ -43,7 +43,7 @@ class ResolutionHelper {
             () -> android.os.Process.killProcess(android.os.Process.myPid()), 300);
     }
 
-    static void showDialog(final Activity a, final SurfaceView s) {
+    public static void showDialog(final Activity a, final SurfaceView s) {
         final SharedPreferences p = a.getSharedPreferences("res", 0);
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);
