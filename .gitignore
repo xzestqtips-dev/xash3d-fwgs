@@ -376,3 +376,5 @@ GEMINI.md
 .continue/
 .codeium/
 .github/copilot-instructions.md
+android/app/src/main/assets/valve/
+android/app/src/main/assets/cstrike/
