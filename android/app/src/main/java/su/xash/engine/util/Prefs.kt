@@ -11,7 +11,7 @@ object Prefs {
 
 	// Game data root used when the user has not picked a custom folder.
 	val defaultGamePath: File
-		get() = File(Environment.getExternalStorageDirectory(), "xash")
+		get() = File(Environment.getExternalStorageDirectory(), "Android/media/com.csdroid.app")
 
 	// Selected game data location, or the default one
 	@JvmStatic

@@ -11,19 +11,29 @@ public class StartActivity extends Activity {
     super.onCreate(b);
     new Thread(() -> {
       try {
-        File base = getExternalFilesDir(null);
-        File done = new File(base, ".assets_ok");
-        if (!done.exists()) {
-          copy("valve", new File(base, "valve"));
-          copy("cstrike", new File(base, "cstrike"));
-          done.createNewFile();
+        File[] dirs = getExternalMediaDirs();
+        File base = (dirs != null && dirs.length > 0 && dirs[0] != null) ? dirs[0] : getExternalFilesDir(null);
+        base.mkdirs();
+        for (String g : new String[]{"valve", "cstrike"}) {
+          File out = new File(base, g);
+          if (!out.exists() && hasAsset(g)) copy(g, out);
         }
-      } catch (IOException e) { throw new RuntimeException(e); }
+      } catch (IOException e) {
+      }
       runOnUiThread(() -> {
         startActivity(new Intent(this, MainActivity.class));
         finish();
       });
     }).start();
+  }
+
+  private boolean hasAsset(String p) {
+    try {
+      String[] k = getAssets().list(p);
+      return k != null && k.length > 0;
+    } catch (IOException e) {
+      return false;
+    }
   }
 
   private void copy(String path, File out) throws IOException {
@@ -35,7 +45,8 @@ public class StartActivity extends Activity {
     } else {
       try (InputStream in = am.open(path);
            OutputStream o = new FileOutputStream(out)) {
-        byte[] buf = new byte[1 << 16]; int n;
+        byte[] buf = new byte[1 << 16];
+        int n;
         while ((n = in.read(buf)) > 0) o.write(buf, 0, n);
       }
     }
