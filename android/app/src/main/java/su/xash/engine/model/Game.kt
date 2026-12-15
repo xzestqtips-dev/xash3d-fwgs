@@ -105,8 +105,11 @@ class Game(val ctx: Context, val basedir: File, val gameInfoFile: File, previous
 		if (externalGame && packageNames != null) {
 			var packageName: String? = null
 			var gameLibDir: String? = null
+                        val ownLibs = ctx.applicationInfo.nativeLibraryDir
+                        if (java.io.File(ownLibs, "libclient_android_arm64.so").exists()) { packageName = ctx.packageName; gameLibDir = ownLibs }
 
 			for (pn in packageNames) {
+                                if (gameLibDir != null) break
 				gameLibDir = try {
 					getGameLibDir(ctx, pn)
 				} catch (e: PackageManager.NameNotFoundException) {
